@@ -1,6 +1,8 @@
 """Checks that the libraries are installed. Replace it with your own tests in this folder."""
+
 import pandas as pd
 from Code.Reading_file import df_sample_data
+
 
 def test_libraries_are_installed():
     import fastapi
@@ -8,6 +10,7 @@ def test_libraries_are_installed():
     import sklearn
 
     assert fastapi and pandas and sklearn
+
 
 def test_csv_loaded():
     raw_df = pd.read_csv("data/sample_data.csv", sep=";")
