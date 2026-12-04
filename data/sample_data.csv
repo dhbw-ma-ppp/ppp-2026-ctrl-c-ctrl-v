@@ -17,4 +17,4 @@ month;day;airline;origin;dest;dep time;dep delay;arr delay;distance
 1;1;AA;ATL;DFW;515;0.00;0.00;731.00
 1;1;AA;ATL;DFW;728;0.00;0.00;731.00
 1;1;AA;ATL;DFW;1210;0.00;0.00;731.00
-1;1;AA;ATL;DFW;1405;0.00;0.00;731.00
+1;1;;ATL;DFW;1405;0.00;;731.00
