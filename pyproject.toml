@@ -15,7 +15,7 @@ dependencies = [
     "requests>=2.34.2",
     "scikit-learn>=1.9.1",
     "streamlit>=1.67.0",
-    "castboost>=1.2.10",
+    "catboost>=1.2.10",
 ]
 
 [dependency-groups]
