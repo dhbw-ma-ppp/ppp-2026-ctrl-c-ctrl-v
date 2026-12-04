@@ -1,14 +1,13 @@
 import pandas as pd
 from catboost import CatBoostClassifier
 from sklearn.metrics import accuracy_score
+from Reading_file import data
 
 
 """
 This Code trains a CatBoost model that predicts the arrival delay and sorts it
 into 4 groups (<15min, 15-30min, 30-60min, >60min).
 """
-
-data = pd.read_csv("data/data.csv", sep=";").dropna()
 
 y = pd.cut(
     data["arr delay"],
