@@ -1,10 +1,10 @@
 import pandas as pd
 import numpy as np
 
-from Reading_file import df
+from Reading_file import load_data
 
 
-def calculate_baselines(test_df, train_df=None):
+def calculate_baselines(train_df=None, test_df=None):
 
     # Actual arrival delays
     y_true = test_df["arr delay"].to_numpy()
@@ -36,4 +36,4 @@ def calculate_baselines(test_df, train_df=None):
     return pd.DataFrame(results)
 
 
-print(calculate_baselines(df, train_df=None))
+print(calculate_baselines(load_data(), train_df=None))

@@ -1,7 +1,9 @@
 """Checks that the libraries are installed. Replace it with your own tests in this folder."""
 
 import pandas as pd
-from Code.Reading_file import df_sample_data
+from Code.Reading_file import load_sample_data
+
+df_sample_data = load_sample_data()
 
 
 def test_libraries_are_installed():
