@@ -3,7 +3,6 @@ from catboost import CatBoostClassifier
 from sklearn.metrics import accuracy_score
 from Reading_file import data
 
-
 """
 This Code trains a CatBoost model that predicts the arrival delay and sorts it
 into 4 groups (<15min, 15-30min, 30-60min, >60min).
@@ -16,7 +15,7 @@ y = pd.cut(
     right=False,
 ).astype(str)
 
-X = data[["month", "day", "airline", "origin", "dest", "dep time", "dep delay", "distance"]]
+X = data[["month", "day", "airline", "origin", "dest", "dep time", "distance"]]
 
 train = data["day"] <= 26
 test = data["day"] >= 27
@@ -35,6 +34,6 @@ print("CatBoost:", accuracy_score(y_test, predictions))
 
 all_predictions = model.predict(X).flatten()
 
-for gruppe in model.classes_:
-    anzahl = (all_predictions == gruppe).sum()
-    print(anzahl, "Flüge: Vorhersage", gruppe)
+for group in model.classes_:
+    anzahl = (all_predictions == group).sum()
+    print(anzahl, "Flights: Prediction:", group)
