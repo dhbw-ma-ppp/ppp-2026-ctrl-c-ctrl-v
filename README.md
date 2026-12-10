@@ -25,7 +25,7 @@ uv run pytest
 
 ## The data
 
-Source: [BTS Reporting Carrier On-Time Performance](https://www.transtats.bts.gov/), [monthly ZIP files](https://transtats.bts.gov/PREZIP/). US federal government data. Check the BTS terms of use before redistributing. The annual sample contains 300,000 flights from 2025, 25,000 per month, drawn after removing cancelled/diverted flights and missing values. Signed arrival and departure delays are retained; departure time is the scheduled local time. The previous `data/data.csv` and `data/sample_data.csv` are preserved unchanged, but only `data/data_2025.csv` is used for model training.
+Source: [BTS Reporting Carrier On-Time Performance](https://www.transtats.bts.gov/), [monthly ZIP files](https://transtats.bts.gov/PREZIP/). US federal government data. Check the BTS terms of use before redistributing. The annual sample contains 300,000 flights from 2025, 25,000 per month, drawn after removing cancelled/diverted flights and missing values. Signed arrival and departure delays are retained; departure time is the scheduled local time. The previous `data/sample_data.csv` is preserved unchanged, but only `data/data_2025.csv` is used for model training.
 
 If the annual CSV is missing, copy it from the supplied local ZIP into `data/`, or download it again when BTS is available:
 
