@@ -1,30 +1,25 @@
+"""Read and split the BTS flight data."""
+
+from pathlib import Path
+
 import pandas as pd
-import numpy as np
 
-"""
-This Code reads the csv file given by the BTS and puts it in a Dataframe. 
-Then empty entries are turned into nan and all rows with nan values are deleted.
-"""
+DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 
 
-def load_data():
-    df_data = pd.read_csv("data/data.csv", sep=";")
-    df_data = df_data.replace("", np.nan)
-    df_data = df_data.dropna()
-
-    return df_data
+def load_data(filename="data_2025.csv"):
+    """Keep the original row index for compatibility with the course tests."""
+    return pd.read_csv(DATA_DIR / filename, sep=";").dropna()
 
 
 def load_sample_data():
-    df_sample_data = pd.read_csv("data/sample_data.csv", sep=";")
-    df_sample_data = df_sample_data.replace("", np.nan)
-    df_sample_data = df_sample_data.dropna()
-
-    return df_sample_data
+    return load_data("sample_data.csv")
 
 
 def train_test(loaded_data):
-    train = loaded_data["day"] <= 26
-    test = loaded_data["day"] >= 27
+    """Boolean masks for training and testing the annual dataset."""
+    return loaded_data["month"] <= 9, loaded_data["month"] >= 11
 
-    return train, test
+
+def validation_mask(loaded_data):
+    return loaded_data["month"] == 10

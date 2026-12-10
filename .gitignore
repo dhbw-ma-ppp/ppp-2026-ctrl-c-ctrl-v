@@ -7,3 +7,8 @@ __pycache__/
 .streamlit/secrets.toml
 # local databases; commit a script that builds them instead
 *.db
+
+# Large local dataset and generated model; regenerate using the README.
+data/data_2025.csv
+models/
+catboost_info/
